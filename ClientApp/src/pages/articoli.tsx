@@ -42,14 +42,13 @@ export function ArticoliList() {
               <td className="elenco-azioni">
                 {auth.hasAny('Articolo_Edit') && (
                   <>
-                    <Link to={`/articoli/${articolo.id}/edit`}>Edit</Link> |{' '}
+                    <Link className="btn btn-sm btn-outline-primary ms-1" to={`/articoli/${articolo.id}/edit`}>Edit</Link>
                   </>
                 )}
-                <Link to={`/articoli/${articolo.id}`}>Details</Link>
+                <Link className="btn btn-sm btn-outline-secondary ms-1" to={`/articoli/${articolo.id}`}>Details</Link>
                 {auth.hasAny('Articolo_Delete') && (
                   <>
-                    {' '}
-                    | <Link to={`/articoli/${articolo.id}/delete`}>Delete</Link>
+                    <Link className="btn btn-sm btn-outline-danger ms-1" to={`/articoli/${articolo.id}/delete`}>Delete</Link>
                   </>
                 )}
               </td>
@@ -129,7 +128,7 @@ export function ArticoloEdit() {
         </div>
       )}
       <p className="mt-3">
-        <Link to="/articoli">Back to List</Link>
+        <Link className="btn btn-outline-secondary" to="/articoli">Back to List</Link>
       </p>
     </>
   );
@@ -175,19 +174,18 @@ export function ArticoloDetails({ confirmDelete = false }: { confirmDelete?: boo
           </dl>
           {confirmDelete ? (
             <>
-              <button type="button" className="btn btn-danger" disabled={busy} onClick={remove}>
+              <button type="button" className="btn btn-danger me-1" disabled={busy} onClick={remove}>
                 Delete
-              </button>{' '}
-              |{' '}
+              </button>
             </>
           ) : (
             auth.hasAny('Articolo_Edit') && (
               <>
-                <Link to={`/articoli/${articolo.id}/edit`}>Edit</Link> |{' '}
+                <Link className="btn btn-primary me-1" to={`/articoli/${articolo.id}/edit`}>Edit</Link>
               </>
             )
           )}
-          <Link to="/articoli">Back to List</Link>
+          <Link className="btn btn-outline-secondary" to="/articoli">Back to List</Link>
         </>
       )}
     </>

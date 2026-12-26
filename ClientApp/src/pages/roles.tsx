@@ -34,8 +34,9 @@ export function RolesList() {
               <td>{role.id}</td>
               <td>{role.name}</td>
               <td className="elenco-azioni">
-                <Link to={`/roles/${role.id}/edit`}>Edit</Link> | <Link to={`/roles/${role.id}`}>Details</Link> |{' '}
-                <Link to={`/roles/${role.id}/delete`}>Delete</Link>
+                <Link className="btn btn-sm btn-outline-primary ms-1" to={`/roles/${role.id}/edit`}>Edit</Link>
+                <Link className="btn btn-sm btn-outline-secondary ms-1" to={`/roles/${role.id}`}>Details</Link>
+                <Link className="btn btn-sm btn-outline-danger ms-1" to={`/roles/${role.id}/delete`}>Delete</Link>
               </td>
             </tr>
           ))}
@@ -95,7 +96,7 @@ export function RoleEdit() {
         </div>
       )}
       <p className="mt-3">
-        <Link to="/roles">Back to List</Link>
+        <Link className="btn btn-outline-secondary" to="/roles">Back to List</Link>
       </p>
     </>
   );
@@ -151,13 +152,13 @@ export function RoleDetails({ confirmDelete = false }: { confirmDelete?: boolean
             </dd>
           </dl>
           {confirmDelete ? (
-            <button type="button" className="btn btn-danger" disabled={busy} onClick={remove}>
+            <button type="button" className="btn btn-danger me-1" disabled={busy} onClick={remove}>
               Delete
             </button>
           ) : (
-            <Link to={`/roles/${role.id}/edit`}>Edit</Link>
-          )}{' '}
-          | <Link to="/roles">Back to List</Link>
+            <Link className="btn btn-primary me-1" to={`/roles/${role.id}/edit`}>Edit</Link>
+          )}
+          <Link className="btn btn-outline-secondary" to="/roles">Back to List</Link>
         </>
       )}
     </>

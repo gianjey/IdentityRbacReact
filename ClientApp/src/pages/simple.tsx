@@ -74,7 +74,7 @@ export function Forbidden() {
       <h1 className="text-danger">403</h1>
       <p className="lead">You do not have the privilege required to open this page.</p>
       <p>
-        <Link to="/">Back to Home</Link>
+        <Link className="btn btn-outline-secondary" to="/">Back to Home</Link>
       </p>
     </>
   );
@@ -87,7 +87,7 @@ export function NotFound() {
       <h1 className="text-danger">404</h1>
       <p className="lead">The page or the item you asked for does not exist.</p>
       <p>
-        <Link to="/">Back to Home</Link>
+        <Link className="btn btn-outline-secondary" to="/">Back to Home</Link>
       </p>
     </>
   );

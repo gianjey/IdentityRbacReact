@@ -374,7 +374,7 @@ export function ChangePassword() {
             </button>
           </form>
           <p className="mt-3">
-            <Link to="/manage">Back to your account</Link>
+            <Link className="btn btn-outline-secondary" to="/manage">Back to your account</Link>
           </p>
         </div>
       </div>
